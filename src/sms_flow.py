@@ -26,20 +26,45 @@ def build_email_message(message_data, settings, translator):
     return message
 
 
-def process_message(client, sms_message, settings, send_email_func, sleeper, logger=print, translator=lambda value: value):
+def build_notification_text(message_data, translator):
+    return translator("You have a message from {Phone_Number}").format(
+        Phone_Number=message_data["Phone"]
+    ) + "\n" + translator("Message date:{Date}\nMessage content：\n {Content}").format(
+        Date=message_data["Date"],
+        Content=message_data["Content"],
+    )
+
+
+def process_message(
+    client,
+    sms_message,
+    settings,
+    send_email_func,
+    send_telegram_func=None,
+    sleeper=None,
+    logger=print,
+    translator=lambda value: value,
+):
     try:
         content = sms_message["Content"]
         sms_id = int(sms_message["Index"])
 
         if any(keyword in content for keyword in settings.skip_keywords):
-            client.sms.set_read(sms_id)
+            if not settings.test_mode_latest_sms:
+                client.sms.set_read(sms_id)
             logger(f"Skipped SMS ID:{sms_id} due to skip keyword match.")
             logout_and_sleep(client, settings.delay_second, sleeper)
             return "skipped"
 
         email_message = build_email_message(sms_message, settings, translator)
         send_email_func(email_message)
-        client.sms.set_read(sms_id)
+        if send_telegram_func is not None and settings.telegram_token and settings.telegram_chat_id:
+            try:
+                send_telegram_func(build_notification_text(sms_message, translator))
+            except Exception as error:
+                logger(f"Telegram notification failed: {error}")
+        if not settings.test_mode_latest_sms:
+            client.sms.set_read(sms_id)
         logger(
             translator("ID:{Message_Index} from {Phone_Number} was successfully sent!").format(
                 Message_Index=sms_message["Index"],
@@ -57,6 +82,7 @@ def poll_once(
     client,
     settings,
     send_email_func,
+    send_telegram_func,
     sleeper,
     logger=print,
     translator=lambda value: value,
@@ -75,10 +101,13 @@ def poll_once(
             return "idle"
 
         message = messages[0]
-        if int(message["Smstat"]) == 1:
-            logger(f"Latest SMS ID:{message['Index']} is already read. Sleeping {settings.delay_second}s.")
-            logout_and_sleep(client, settings.delay_second, sleeper)
-            return "read"
+        if settings.test_mode_latest_sms:
+            logger("Test mode enabled. Processing latest SMS regardless of read status.")
+        else:
+            if int(message["Smstat"]) == 1:
+                logger(f"Latest SMS ID:{message['Index']} is already read. Sleeping {settings.delay_second}s.")
+                logout_and_sleep(client, settings.delay_second, sleeper)
+                return "read"
     except Exception:
         safe_logout(client)
         raise
@@ -94,6 +123,7 @@ def poll_once(
         message,
         settings,
         send_email_func=send_email_func,
+        send_telegram_func=send_telegram_func,
         sleeper=sleeper,
         logger=logger,
         translator=translator,

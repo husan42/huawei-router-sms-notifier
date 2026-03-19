@@ -44,6 +44,9 @@ class LoadSettingsTests(unittest.TestCase):
         self.assertEqual(450, settings.max_sms_inbox)
         self.assertEqual(10, settings.router_timeout)
         self.assertEqual(["中国海关", "中国文化", "中国台湾"], settings.skip_keywords)
+        self.assertIsNone(settings.telegram_token)
+        self.assertIsNone(settings.telegram_chat_id)
+        self.assertFalse(settings.test_mode_latest_sms)
         self.assertEqual("zh_TW", settings.locale)
 
     def test_load_settings_uses_configured_threshold_and_skip_keywords(self):
@@ -56,11 +59,17 @@ class LoadSettingsTests(unittest.TestCase):
                 "MAX_SMS_INBOX": "400",
                 "MAIL_RECIPIENT": "user@example.com",
                 "SKIP_KEYWORDS": "foo, bar ,,baz",
+                "TELEGRAM_TOKEN": "bot-token",
+                "TELEGRAM_CHAT_ID": "123456",
+                "TEST_MODE_LATEST_SMS": "true",
             }
         )
 
         self.assertEqual(400, settings.max_sms_inbox)
         self.assertEqual(["foo", "bar", "baz"], settings.skip_keywords)
+        self.assertEqual("bot-token", settings.telegram_token)
+        self.assertEqual("123456", settings.telegram_chat_id)
+        self.assertTrue(settings.test_mode_latest_sms)
 
     def test_load_settings_rejects_invalid_positive_integers(self):
         with self.assertRaisesRegex(ValueError, "DELAY_SECOND"):

@@ -1,5 +1,6 @@
 import gettext
 import os
+import requests
 import smtplib
 import time
 from pathlib import Path
@@ -95,6 +96,22 @@ def send_email(message, settings, logger=print, translator=lambda value: value):
                 pass
 
 
+def send_telegram_message(message_text, settings, logger=print):
+    if not settings.telegram_token or not settings.telegram_chat_id:
+        return
+
+    response = requests.post(
+        f"https://api.telegram.org/bot{settings.telegram_token}/sendMessage",
+        json={
+            "chat_id": settings.telegram_chat_id,
+            "text": message_text,
+        },
+        timeout=settings.smtp_timeout,
+    )
+    response.raise_for_status()
+    logger("Telegram notification sent.")
+
+
 def build_router_url(settings):
     return "http://{}:{}@{}/".format(
         quote(settings.huawei_router_account, safe=""),
@@ -146,6 +163,11 @@ def run_forever(
                     settings,
                     logger=logger,
                     translator=translator,
+                ),
+                send_telegram_func=lambda message_text: send_telegram_message(
+                    message_text,
+                    settings,
+                    logger=logger,
                 ),
                 sleeper=sleeper,
                 logger=logger,

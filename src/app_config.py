@@ -11,6 +11,8 @@ class Settings:
     huawei_router_account: str
     huawei_router_password: str
     router_timeout: int
+    telegram_token: str | None
+    telegram_chat_id: str | None
     smtp_host: str
     smtp_port: int
     smtp_security: str
@@ -25,6 +27,7 @@ class Settings:
     max_sms_inbox: int
     locale: str
     skip_keywords: list[str]
+    test_mode_latest_sms: bool
 
 
 def parse_positive_int(name, raw_value, default=None, minimum=1):
@@ -50,6 +53,13 @@ def parse_list(raw_value, default=None):
     if raw_value is None or str(raw_value).strip() == "":
         return list(default or [])
     return [item.strip() for item in str(raw_value).split(",") if item.strip()]
+
+
+def parse_bool(raw_value, default=False):
+    if raw_value is None or str(raw_value).strip() == "":
+        return default
+
+    return str(raw_value).strip().lower() in {"1", "true", "yes", "on"}
 
 
 def load_settings(environ=None):
@@ -86,6 +96,8 @@ def load_settings(environ=None):
         huawei_router_account=huawei_router_account,
         huawei_router_password=huawei_router_password,
         router_timeout=parse_positive_int("ROUTER_TIMEOUT", env.get("ROUTER_TIMEOUT"), default=10),
+        telegram_token=(env.get("TELEGRAM_TOKEN") or "").strip() or None,
+        telegram_chat_id=(env.get("TELEGRAM_CHAT_ID") or "").strip() or None,
         smtp_host=env.get("SMTP_HOST", "smtp.example.com").strip(),
         smtp_port=parse_positive_int("SMTP_PORT", env.get("SMTP_PORT"), default=465),
         smtp_security=smtp_security,
@@ -100,4 +112,5 @@ def load_settings(environ=None):
         max_sms_inbox=parse_positive_int("MAX_SMS_INBOX", env.get("MAX_SMS_INBOX"), default=450),
         locale=env.get("LOCALE", "zh_TW").strip() or "zh_TW",
         skip_keywords=parse_list(env.get("SKIP_KEYWORDS"), default=DEFAULT_SKIP_KEYWORDS),
+        test_mode_latest_sms=parse_bool(env.get("TEST_MODE_LATEST_SMS"), default=False),
     )
