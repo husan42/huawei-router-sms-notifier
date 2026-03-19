@@ -1,7 +1,7 @@
 import smtplib
 import unittest
 
-from smtp_auth import authenticate_smtp_server
+from src.smtp_auth import authenticate_smtp_server
 
 
 class FakeSMTPServer:

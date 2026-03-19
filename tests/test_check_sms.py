@@ -1,17 +1,10 @@
-import importlib.util
 import unittest
 from dataclasses import replace
-from pathlib import Path
 
 import huawei_lte_api.exceptions
 
-from test_sms_flow import FakeClient, make_settings
-
-
-MODULE_PATH = Path(__file__).resolve().parent / "check-sms.py"
-SPEC = importlib.util.spec_from_file_location("check_sms_module", MODULE_PATH)
-check_sms = importlib.util.module_from_spec(SPEC)
-SPEC.loader.exec_module(check_sms)
+from src import check_sms
+from tests.test_sms_flow import FakeClient, make_settings
 
 
 class RunForeverTests(unittest.TestCase):

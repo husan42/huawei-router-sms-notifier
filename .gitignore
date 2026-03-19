@@ -1,0 +1,8 @@
+.env
+__pycache__/
+*.py[cod]
+*.swp
+*.swo
+@eaDir/
+check-sms.py.bak
+check-sms - 複製.py

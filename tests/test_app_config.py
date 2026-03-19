@@ -1,6 +1,6 @@
 import unittest
 
-from app_config import load_settings
+from src.app_config import load_settings
 
 
 class LoadSettingsTests(unittest.TestCase):

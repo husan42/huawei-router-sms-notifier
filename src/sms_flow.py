@@ -3,7 +3,7 @@ from email.mime.text import MIMEText
 
 from huawei_lte_api.enums.sms import BoxTypeEnum
 
-from router_session import safe_logout
+from src.router_session import safe_logout
 
 
 def logout_and_sleep(client, delay_second, sleeper):

@@ -1,6 +1,6 @@
 import unittest
 
-from sms_cleanup import prune_inbox_if_needed, resolve_max_messages
+from src.sms_cleanup import prune_inbox_if_needed, resolve_max_messages
 
 
 class FakeSmsApi:

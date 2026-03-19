@@ -1,6 +1,6 @@
 from huawei_lte_api.enums.sms import BoxTypeEnum, SortTypeEnum
 
-from app_config import parse_positive_int
+from src.app_config import parse_positive_int
 
 
 def resolve_max_messages(raw_value, default=450):

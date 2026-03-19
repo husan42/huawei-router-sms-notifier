@@ -1,6 +1,6 @@
 import unittest
 
-from router_session import safe_logout
+from src.router_session import safe_logout
 
 
 class FakeUser:

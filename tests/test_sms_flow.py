@@ -1,7 +1,7 @@
 import unittest
 
-from app_config import Settings
-from sms_flow import poll_once, process_message
+from src.app_config import Settings
+from src.sms_flow import poll_once, process_message
 
 
 class FakeSmsApi:
@@ -35,6 +35,7 @@ def make_settings():
         huawei_router_ip_address="192.168.8.1",
         huawei_router_account="admin",
         huawei_router_password="secret",
+        router_timeout=10,
         smtp_host="smtp.example.com",
         smtp_port=587,
         smtp_security="starttls",
@@ -43,7 +44,6 @@ def make_settings():
         smtp_auth_mode="auto",
         smtp_auth_timeout=8,
         smtp_timeout=60,
-        router_timeout=10,
         mail_sender="user@example.com",
         mail_recipient=["target@example.com"],
         delay_second=20,
