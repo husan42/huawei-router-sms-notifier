@@ -1,0 +1,46 @@
+<svg width="1200" height="760" viewBox="0 0 1200 760" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="760" fill="#F8FAFC"/>
+  <text x="60" y="72" fill="#0F172A" font-size="34" font-family="Arial, sans-serif" font-weight="700">Notification Preview</text>
+  <text x="60" y="108" fill="#475569" font-size="18" font-family="Arial, sans-serif">Example of how SMS forwarding looks conceptually in this project</text>
+
+  <defs>
+    <filter id="cardShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#0F172A" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <rect x="60" y="160" width="320" height="500" rx="28" fill="#0F172A" filter="url(#cardShadow)"/>
+  <rect x="82" y="194" width="276" height="28" rx="14" fill="#1E293B"/>
+  <circle cx="120" cy="208" r="8" fill="#22C55E"/>
+  <text x="140" y="214" fill="#CBD5E1" font-size="14" font-family="Arial, sans-serif">Router SMS Watcher</text>
+
+  <text x="96" y="264" fill="#E2E8F0" font-size="18" font-family="Courier New, monospace">[INFO] Checking SMS inbox...</text>
+  <text x="96" y="300" fill="#E2E8F0" font-size="18" font-family="Courier New, monospace">[INFO] Inbox count: 447 / 450</text>
+  <text x="96" y="336" fill="#E2E8F0" font-size="18" font-family="Courier New, monospace">[INFO] New SMS ID: 381</text>
+  <text x="96" y="372" fill="#E2E8F0" font-size="18" font-family="Courier New, monospace">[INFO] From: +886912345678</text>
+  <text x="96" y="408" fill="#E2E8F0" font-size="18" font-family="Courier New, monospace">[INFO] Send email notification</text>
+  <text x="96" y="444" fill="#E2E8F0" font-size="18" font-family="Courier New, monospace">[INFO] Telegram notification sent</text>
+  <text x="96" y="480" fill="#E2E8F0" font-size="18" font-family="Courier New, monospace">[INFO] Mark message as read</text>
+  <text x="96" y="516" fill="#E2E8F0" font-size="18" font-family="Courier New, monospace">[INFO] Logout router session</text>
+  <text x="96" y="552" fill="#94A3B8" font-size="16" font-family="Courier New, monospace">Sleeping 10 seconds...</text>
+
+  <rect x="450" y="180" width="690" height="200" rx="28" fill="#FFFFFF" filter="url(#cardShadow)"/>
+  <circle cx="502" cy="230" r="18" fill="#2563EB"/>
+  <text x="496" y="236" fill="#FFFFFF" font-size="18" font-family="Arial, sans-serif" font-weight="700">@</text>
+  <text x="540" y="236" fill="#0F172A" font-size="28" font-family="Arial, sans-serif" font-weight="700">Email Example</text>
+  <text x="540" y="270" fill="#475569" font-size="16" font-family="Arial, sans-serif">Delivered to one or more configured recipients</text>
+  <rect x="490" y="304" width="610" height="1" fill="#E2E8F0"/>
+  <text x="490" y="336" fill="#0F172A" font-size="18" font-family="Arial, sans-serif">Subject: You have a message from +886912345678</text>
+  <text x="490" y="372" fill="#334155" font-size="17" font-family="Arial, sans-serif">Message date: 2026-03-19 09:41:00</text>
+  <text x="490" y="406" fill="#334155" font-size="17" font-family="Arial, sans-serif">Message content:</text>
+  <text x="490" y="438" fill="#0F172A" font-size="18" font-family="Arial, sans-serif">Your verification code is 824631</text>
+
+  <rect x="450" y="430" width="690" height="200" rx="28" fill="#ECFEFF" filter="url(#cardShadow)"/>
+  <circle cx="502" cy="480" r="18" fill="#14B8A6"/>
+  <text x="493" y="486" fill="#FFFFFF" font-size="16" font-family="Arial, sans-serif" font-weight="700">TG</text>
+  <text x="540" y="486" fill="#0F172A" font-size="28" font-family="Arial, sans-serif" font-weight="700">Telegram Example</text>
+  <text x="540" y="520" fill="#0F172A" font-size="18" font-family="Arial, sans-serif">You have a message from +886912345678</text>
+  <text x="540" y="554" fill="#334155" font-size="17" font-family="Arial, sans-serif">Message date: 2026-03-19 09:41:00</text>
+  <text x="540" y="588" fill="#334155" font-size="17" font-family="Arial, sans-serif">Message content:</text>
+  <text x="540" y="620" fill="#0F172A" font-size="18" font-family="Arial, sans-serif">Your verification code is 824631</text>
+</svg>
