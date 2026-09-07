@@ -275,6 +275,60 @@ class SmsFlowTests(unittest.TestCase):
         self.assertEqual([20], sleeps)
         self.assertEqual([], sent_messages)
 
+    def test_poll_once_keeps_forwarding_when_inbox_cleanup_fails(self):
+        settings = make_settings()
+        client = FakeClient(
+            {
+                "Messages": {
+                    "Message": [
+                        {
+                            "Index": "123",
+                            "Smstat": "0",
+                            "Phone": "+886912345678",
+                            "Date": "2026-03-19 12:34:56",
+                            "Content": "normal message",
+                        }
+                    ]
+                }
+            }
+        )
+        sent_messages = []
+        logs = []
+
+        outcome = poll_once(
+            client,
+            settings,
+            send_email_func=sent_messages.append,
+            send_telegram_func=lambda _: None,
+            sleeper=lambda _: None,
+            logger=logs.append,
+            translator=lambda value: value,
+            prune_inbox_func=lambda *args, **kwargs: (_ for _ in ()).throw(RuntimeError("purge failed")),
+        )
+
+        self.assertEqual("sent", outcome)
+        self.assertEqual(1, len(sent_messages))
+        self.assertTrue(any("Inbox cleanup failed" in log for log in logs))
+
+    def test_poll_once_passes_the_configured_threshold_to_the_cleanup(self):
+        settings = make_settings()
+        client = FakeClient({"Messages": {"Message": []}})
+        prune_calls = []
+
+        poll_once(
+            client,
+            settings,
+            send_email_func=lambda _: None,
+            send_telegram_func=lambda _: None,
+            sleeper=lambda _: None,
+            logger=lambda _: None,
+            translator=lambda value: value,
+            prune_inbox_func=lambda client, **kwargs: prune_calls.append(kwargs),
+        )
+
+        self.assertEqual(1, len(prune_calls))
+        self.assertEqual(450, prune_calls[0]["max_messages"])
+
     def test_poll_once_logs_out_and_sleeps_when_inbox_is_empty(self):
         settings = make_settings()
         client = FakeClient({"Messages": {"Message": []}})

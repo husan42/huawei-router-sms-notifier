@@ -91,7 +91,11 @@ def poll_once(
     try:
         logger("Checking SMS inbox...")
         if prune_inbox_func is not None:
-            prune_inbox_func(client, max_messages=settings.max_sms_inbox, logger=logger)
+            try:
+                prune_inbox_func(client, max_messages=settings.max_sms_inbox, logger=logger)
+            except Exception as error:
+                # A failed cleanup must not stop us from forwarding the SMS we can still read.
+                logger(f"Inbox cleanup failed: {error}")
 
         sms = client.sms.get_sms_list(1, BoxTypeEnum.LOCAL_INBOX, 1, 0, 0, 1)
         messages = (sms.get("Messages") or {}).get("Message") or []
